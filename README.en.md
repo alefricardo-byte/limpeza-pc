@@ -112,6 +112,33 @@ powershell -ExecutionPolicy Bypass -File $lpc -Restaurar ultimo   # or a package
 
 ## Uninstaller
 
+Open it from the **Desinstalador** shortcut.
+
+![Installed programs list](assets/programas.png)
+
+<details>
+<summary><b>More screenshots</b>: leftovers, startup, restore and tools</summary>
+
+**Leftovers found after uninstalling** (pre-checked items definitely belong to the program; similar-name items are unchecked)
+
+![VLC leftovers in Moderate mode](assets/sobras.png)
+
+**Startup** (disabling deletes nothing)
+
+![Startup manager](assets/inicializacao.png)
+
+**Restore** (registry backups and quarantine)
+
+![Restore tab](assets/restaurar.png)
+
+**Tools**
+
+![Tools tab](assets/ferramentas.png)
+
+</details>
+
+> The screenshots use demo data (`desinstalador.ps1 -Captura assets`): common programs and a fictitious user.
+
 - **Programas:** lists installed programs (classic and Store). The **Desinstalar** button creates a restore point, runs the program's own uninstaller and then scans for leftovers.
 
   | Scan | Looks for | Pre-checked? |

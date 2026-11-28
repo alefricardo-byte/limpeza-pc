@@ -5,12 +5,14 @@
 #   desinstalador.ps1 -Teste                       -> lista programas e itens de inicialização
 #   desinstalador.ps1 -Sobras "nome" -Modo Avancado -> mostra as sobras que seriam encontradas
 #   desinstalador.ps1 -TesteGui                    -> monta a janela e fecha (verifica erros)
+#   desinstalador.ps1 -Captura <pasta>             -> salva capturas de tela com DADOS DE DEMONSTRAÇÃO (para o README)
 
 param(
     [switch]$Teste,
     [string]$Sobras,
     [ValidateSet('Seguro', 'Moderado', 'Avancado')][string]$Modo = 'Moderado',
-    [switch]$TesteGui
+    [switch]$TesteGui,
+    [string]$Captura
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
@@ -383,6 +385,60 @@ function Find-ProgramaDoProcesso([string]$Caminho) {
 }
 
 # ======================================================================
+#  Dados de demonstração (modo -Captura): nada do PC real aparece nas imagens
+# ======================================================================
+if ($Captura) {
+    $script:DemoUsuario = 'C:\Users\usuario'
+    function New-ProgDemo($Nome, $Editor, $Versao, $MB, $Data, $Tipo = 'Win32', $Local = $null) {
+        [pscustomobject]@{ Nome = $Nome; Editor = $Editor; Versao = $Versao; TamanhoMB = [double]$MB; Data = [datetime]$Data
+            Local = $Local; Desinstalar = $null; Chave = "demo:$Nome"; Icone = $null; Tipo = $Tipo; Pacote = $null; Familia = $null }
+    }
+    function Get-Programas {
+        @(
+            New-ProgDemo '7-Zip 24.08 (x64)' 'Igor Pavlov' '24.08' 5.8 '2026-03-14'
+            New-ProgDemo 'Audacity 3.7.1' 'Audacity Team' '3.7.1' 98 '2026-05-02'
+            New-ProgDemo 'Discord' 'Discord Inc.' '1.0.9175' 412 '2026-09-21' 'Win32 (usuário)'
+            New-ProgDemo 'GIMP 2.10.38' 'The GIMP Team' '2.10.38' 1240 '2026-02-11'
+            New-ProgDemo 'Git' 'The Git Development Community' '2.47.1' 336 '2026-10-03'
+            New-ProgDemo 'LibreOffice 24.8.3.2' 'The Document Foundation' '24.8.3.2' 1580 '2026-01-28'
+            New-ProgDemo 'Mozilla Firefox (x64 pt-BR)' 'Mozilla' '133.0' 245 '2026-11-20'
+            New-ProgDemo 'Notepad++ (64-bit x64)' 'Notepad++ Team' '8.7.4' 16 '2026-08-09'
+            New-ProgDemo 'OBS Studio' 'OBS Project' '31.0.0' 520 '2026-06-30'
+            New-ProgDemo 'Python 3.13.1 (64-bit)' 'Python Software Foundation' '3.13.1' 104 '2026-07-15'
+            New-ProgDemo 'Spotify' 'Spotify AB' '1.2.50' 380 '2026-11-02' 'Win32 (usuário)'
+            New-ProgDemo 'Steam' 'Valve Corporation' '2.10.91.91' 690 '2026-04-18' 'Win32 (32 bits)'
+            New-ProgDemo 'VLC media player' 'VideoLAN' '3.0.21' 178 '2026-03-30' 'Win32' 'C:\Program Files\VideoLAN\VLC'
+            New-ProgDemo 'Zoom Workplace' 'Zoom Video Communications, Inc.' '6.3.1' 290 '2026-10-27' 'Win32 (usuário)'
+            New-ProgDemo 'Microsoft.WindowsCalculator' 'Microsoft Corporation' '11.2409.0.0' 0 '2026-01-05' 'Store'
+        )
+    }
+    function Get-ItensInicio {
+        $u = $script:DemoUsuario
+        function Item($Nome, $St, $Ex, $Ed, $Cmd, $Or) { [pscustomobject]@{ Nome = $Nome; Status = $St; EmExecucao = $Ex; Editor = $Ed; Comando = $Cmd; Origem = $Or; Exe = $null; Aprov = $null; Tipo = 'Registro'; Local = $null } }
+        Item 'OneDrive' 'Ativado' 'Sim' 'Microsoft Corporation' "`"$u\AppData\Local\Microsoft\OneDrive\OneDrive.exe`" /background" 'Registro (usuário)'
+        Item 'Discord' 'Desativado' 'Não' 'Discord Inc.' "$u\AppData\Local\Discord\Update.exe --processStart Discord.exe" 'Registro (usuário)'
+        Item 'Spotify' 'Desativado' 'Não' 'Spotify AB' "$u\AppData\Roaming\Spotify\Spotify.exe /minimized" 'Registro (usuário)'
+        Item 'Steam' 'Desativado' 'Não' 'Valve Corporation' '"C:\Program Files (x86)\Steam\steam.exe" -silent' 'Registro (usuário)'
+        Item 'SecurityHealth' 'Ativado' 'Sim' 'Microsoft Corporation' '%windir%\system32\SecurityHealthSystray.exe' 'Registro (todos)'
+        Item 'RtkAudUService' 'Ativado' 'Sim' 'Realtek Semiconductor' '"C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf\RtkAudUService64.exe" -background' 'Registro (todos)'
+        Item 'Zoom.lnk' 'Ativado' 'Não' 'Zoom Video Communications' "$u\AppData\Roaming\Zoom\bin\Zoom.exe" 'Pasta Inicializar (usuário)'
+    }
+    function Get-SobrasDemo {
+        $u = $script:DemoUsuario
+        function S($T, $C, $M, $Mk = $true) { [pscustomobject]@{ Marcado = $Mk; Tipo = $T; Caminho = $C; Motivo = $M; Extra = $null } }
+        S 'Pasta' 'C:\Program Files\VideoLAN\VLC' 'Pasta de instalação'
+        S 'Registro' 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VLC media player' 'Entrada de desinstalação'
+        S 'Pasta' 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\VideoLAN' 'Pasta no Menu Iniciar'
+        S 'Pasta' "$u\AppData\Roaming\vlc" 'Pasta com o nome do programa'
+        S 'Registro' 'HKEY_CURRENT_USER\Software\VideoLAN\VLC' 'Chave com o nome do programa'
+        S 'Registro' 'HKEY_LOCAL_MACHINE\SOFTWARE\VideoLAN\VLC' 'Chave com o nome do programa'
+        S 'Atalho' 'C:\Users\Public\Desktop\VLC media player.lnk' 'Aponta para C:\Program Files\VideoLAN\VLC\vlc.exe'
+        S 'Pasta' 'C:\Program Files\VideoLAN' 'Pasta do editor (só tem sobras)' $false
+        S 'Registro' 'HKEY_CURRENT_USER\Software\VideoLAN' "Nome parecido com 'VLC'" $false
+    }
+}
+
+# ======================================================================
 #  Modos de teste (sem interface, não apagam nada)
 # ======================================================================
 if ($Teste) {
@@ -404,7 +460,7 @@ if ($Sobras) {
 }
 
 # Interface precisa de administrador (ponto de restauração, Arquivos de Programas, registro do sistema)
-if (-not $TesteGui -and -not (Test-Admin)) {
+if (-not $TesteGui -and -not $Captura -and -not (Test-Admin)) {
     Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`""
     return
 }
@@ -414,6 +470,19 @@ if (-not $TesteGui -and -not (Test-Admin)) {
 # ======================================================================
 [System.Windows.Forms.Application]::EnableVisualStyles()
 $fonte = New-Object System.Drawing.Font('Segoe UI', 9)
+
+# Salva uma janela como PNG (desenha o próprio controle: não pega nada que esteja atrás na tela)
+function Save-Imagem($Janela, [string]$Arquivo) {
+    for ($i = 0; $i -lt 10; $i++) { [System.Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 50 }
+    $bmp = New-Object System.Drawing.Bitmap($Janela.Width, $Janela.Height)
+    $Janela.DrawToBitmap($bmp, (New-Object System.Drawing.Rectangle(0, 0, $Janela.Width, $Janela.Height)))
+    # Recorta só a área interna (sem a barra de título, que o DrawToBitmap desenha no estilo antigo)
+    $orig = $Janela.PointToScreen([System.Drawing.Point]::Empty)
+    $area = New-Object System.Drawing.Rectangle(($orig.X - $Janela.Left), ($orig.Y - $Janela.Top), $Janela.ClientSize.Width, $Janela.ClientSize.Height)
+    $corte = $bmp.Clone($area, $bmp.PixelFormat)
+    $corte.Save($Arquivo, [System.Drawing.Imaging.ImageFormat]::Png)
+    $corte.Dispose(); $bmp.Dispose()
+}
 
 function New-Botao([string]$Texto, [scriptblock]$Acao) {
     $b = New-Object System.Windows.Forms.Button
@@ -556,6 +625,11 @@ function Show-Sobras($Prog, $Itens, [string]$ModoV) {
     }))
     $baixo.Controls.Add((New-Botao 'Fechar' { $dlg.Close() }))
     $dlg.Controls.AddRange(@($lv, $info, $baixo))
+    if ($script:CapturaDlg) {
+        $dlg.StartPosition = 'Manual'; $dlg.Location = $form.Location; $dlg.ShowInTaskbar = $false
+        $dlg.Show(); Save-Imagem $dlg $script:CapturaDlg; $dlg.Close()
+        return
+    }
     [void]$dlg.ShowDialog($form)
 }
 
@@ -701,6 +775,7 @@ $barraFer.WrapContents = $true; $barraFer.Height = 80
 $saida = New-Object System.Windows.Forms.TextBox
 $saida.Multiline = $true; $saida.ReadOnly = $true; $saida.ScrollBars = 'Vertical'; $saida.Dock = 'Fill'
 $saida.Font = New-Object System.Drawing.Font('Consolas', 9)
+$saida.Add_GotFocus({ $this.SelectionStart = $this.TextLength; $this.SelectionLength = 0 })   # não selecionar tudo ao abrir a aba
 $saida.Text = "Limpeza diária: segue a sua configuração ($($Paths.UserConfig)).`r`n" +
     "  Enquanto a exclusão não for ativada (frase de confirmação), a limpeza só simula.`r`n" +
     "Removedor de evidências: sobrescreve o espaço livre do disco para que arquivos JÁ apagados não possam ser recuperados.`r`n" +
@@ -821,7 +896,44 @@ $tabs.Add_SelectedIndexChanged({ if ($tabs.SelectedTab -eq $tabRest) { Show-Back
 $form.Controls.Add($tabs)
 $form.Add_Shown({ Show-Programas -Recarregar; Show-Inicio })
 
-if ($TesteGui) {
+if ($Captura) {
+    # Backups e quarentena de demonstração
+    function Show-Backups {
+        $lvReg.Items.Clear()
+        foreach ($r in @(@('20261128-101512', 'HKEY_CURRENT_USER\Software\VideoLAN\VLC', 'registro-5.reg'),
+                         @('20261128-101512', 'HKEY_LOCAL_MACHINE\SOFTWARE\VideoLAN\VLC', 'registro-6.reg'),
+                         @('20261127-183044', 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run', 'inicializacao-3.reg'),
+                         @('20261127-183044', 'HKEY_CURRENT_USER\Software\Spotify', 'registro-1.reg'))) {
+            $it = New-Object System.Windows.Forms.ListViewItem($r[0]); [void]$it.SubItems.Add($r[1]); [void]$it.SubItems.Add($r[2])
+            [void]$lvReg.Items.Add($it)
+        }
+        $lvReg.Items[0].Checked = $true
+    }
+    function Show-Quarentena {
+        $lvQua.Items.Clear()
+        foreach ($q in @(@('20261128-120004', '84,2 MB', '28/11/2026 12:00', '05/12/2026'), @('20261127-120011', '312,7 MB', '27/11/2026 12:00', '04/12/2026'))) {
+            $it = New-Object System.Windows.Forms.ListViewItem($q[0]); foreach ($c in $q[1..3]) { [void]$it.SubItems.Add($c) }
+            [void]$lvQua.Items.Add($it)
+        }
+    }
+    $saida.Text = $saida.Text.Replace($env:USERPROFILE, $script:DemoUsuario)
+    New-Item -ItemType Directory -Path $Captura -Force | Out-Null
+    $form.StartPosition = 'Manual'; $form.Location = New-Object System.Drawing.Point(0, 0); $form.ShowInTaskbar = $false
+    $form.Show()
+    Show-Programas -Recarregar; Show-Inicio; Show-Backups; Show-Quarentena
+    $alvo = $lvProg.Items | Where-Object { $_.Text -eq 'VLC media player' } | Select-Object -First 1
+    if ($alvo) { $alvo.Selected = $true; $alvo.Focused = $true; $alvo.EnsureVisible() }
+    $abas = @('programas', 'inicializacao', 'ferramentas', 'restaurar')
+    for ($i = 0; $i -lt $abas.Count; $i++) {
+        $tabs.SelectedIndex = $i
+        Save-Imagem $form (Join-Path $Captura "$($abas[$i]).png")
+    }
+    $tabs.SelectedIndex = 0
+    $script:CapturaDlg = Join-Path $Captura 'sobras.png'
+    Show-Sobras ($script:programas | Where-Object Nome -eq 'VLC media player') (Get-SobrasDemo) 'Moderado'
+    $form.Close(); $form.Dispose()
+    "Capturas salvas em $Captura"
+} elseif ($TesteGui) {
     Show-Programas -Recarregar; Show-Inicio; Show-Backups; Show-Quarentena
     "Interface OK: $($lvProg.Items.Count) programas, $($lvIni.Items.Count) itens de inicialização, $($lvReg.Items.Count) backups, $($lvQua.Items.Count) pacotes"
     $form.Dispose()

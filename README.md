@@ -127,6 +127,31 @@ powershell -ExecutionPolicy Bypass -File $lpc -Restaurar ultimo   # ou o id do p
 
 Abra pelo atalho **Desinstalador**.
 
+![Lista de programas instalados](assets/programas.png)
+
+<details>
+<summary><b>Mais capturas de tela</b>: sobras, inicialização, restaurar e ferramentas</summary>
+
+**Sobras encontradas depois de desinstalar** (o que vem marcado é com certeza do programa; os itens parecidos vêm desmarcados)
+
+![Sobras do VLC no modo Moderado](assets/sobras.png)
+
+**Inicialização** (desativar não apaga nada)
+
+![Gerenciador de inicialização](assets/inicializacao.png)
+
+**Restaurar** (backups do registro e quarentena)
+
+![Aba Restaurar](assets/restaurar.png)
+
+**Ferramentas**
+
+![Aba Ferramentas](assets/ferramentas.png)
+
+</details>
+
+> As capturas usam dados de demonstração (`desinstalador.ps1 -Captura assets`): programas comuns e um usuário fictício.
+
 - **Programas:** lista os programas instalados (tradicionais e da Store). O botão **Desinstalar** cria um ponto de restauração, abre o desinstalador oficial do programa e depois procura as sobras.
 
   | Varredura | Procura | Vem marcado? |
