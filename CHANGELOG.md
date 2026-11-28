@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado
+
+### Mudado
+- CI: `actions/checkout` atualizado de v4 para v7 (Node.js 24; a v4 usava o Node.js 20, que foi descontinuado).
+
 ## 1.0.0 — 2026-11-28
 
 Primeira versão pronta para publicação.

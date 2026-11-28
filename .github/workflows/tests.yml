@@ -8,7 +8,7 @@ jobs:
   pester:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pester 5 (Windows PowerShell 5.1)
         shell: powershell
