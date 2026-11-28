@@ -1,0 +1,42 @@
+{
+  "_leia-me": "Configuração PADRÃO. Não edite este arquivo: suas escolhas vão em %LOCALAPPDATA%\\LimpezaPC\\user-config.json, que sobrepõe só as chaves que você definir.",
+
+  "SafetyArmed": false,
+
+  "Schedule": {
+    "Enabled": true,
+    "DailyAt": "12:00",
+    "AtLogon": true
+  },
+
+  "Clean": {
+    "UserTemp": true,
+    "TempMinAgeDays": 1,
+    "TempExclusions": ["claude"],
+    "CrashDumps": true,
+    "ErrorReports": true,
+    "InternetCache": true,
+    "ShaderCache": true,
+    "Thumbnails": true,
+
+    "BrowserCache": true,
+    "BrowserHistory": false,
+    "BrowserCookies": false,
+    "Browsers": ["Chrome", "Edge", "Brave"],
+
+    "WipePersonalFolders": false,
+    "PersonalFolders": ["Desktop", "Downloads", "Documents", "Music", "Videos", "Pictures"],
+    "PersonalMinAgeDays": 0,
+
+    "EmptyRecycleBin": false
+  },
+
+  "PersonalDeleteMode": "Quarantine",
+  "QuarantineDays": 7,
+
+  "Protected": [
+    "%OneDrive%",
+    "%OneDriveConsumer%",
+    "%OneDriveCommercial%"
+  ]
+}

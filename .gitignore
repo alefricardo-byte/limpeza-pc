@@ -1,0 +1,10 @@
+# Dados locais nunca vão para o repositório
+user-config.json
+*.log
+logs/
+backups/
+*.reg
+quarentena/
+*.zip
+ultima-simulacao.txt
+testResults.xml

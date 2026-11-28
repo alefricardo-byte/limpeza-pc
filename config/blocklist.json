@@ -1,0 +1,40 @@
+{
+  "_leia-me": "Lista de bloqueio do desinstalador, mantida pela comunidade. Nada aqui é oferecido como sobra. Envie um pull request para incluir pastas ou chaves que causaram falso positivo.",
+
+  "GenericWords": [
+    "microsoft", "windows", "update", "updater", "common", "files", "file", "app", "apps", "application",
+    "program", "programs", "software", "system", "setup", "installer", "install", "tools", "tool", "data",
+    "user", "users", "the", "for", "and", "free", "plus", "edition", "client", "service", "services",
+    "helper", "driver", "drivers", "runtime", "redistributable", "package", "version", "desktop", "studio",
+    "manager", "player", "online", "cloud", "reader", "suite", "pack", "launcher",
+    "google", "apple", "adobe", "intel", "nvidia", "amd", "lenovo", "dell", "asus", "acer", "oracle", "autodesk"
+  ],
+
+  "ProtectedFolderNames": [
+    "Microsoft", "Windows", "Common Files", "Packages", "Temp", "Programs", "Start Menu", "WindowsApps",
+    "Microsoft.NET", "Windows Defender", "Windows NT", "Internet Explorer", "Package Cache", "Microsoft Help",
+    "Comms", "Publishers", "Startup", "StartUp", "Desktop", "Documents", "Downloads", "ssh",
+    "regid.1991-06.com.microsoft", "USOShared", "USOPrivate", "SoftwareDistribution", "Application Data",
+    "Dados de Aplicativos", "Histórico", "Temporary Internet Files", "VirtualStore", "LimpezaPC",
+    "Google", "Apple", "Apple Computer", "Adobe", "Intel", "NVIDIA", "NVIDIA Corporation", "AMD", "Oracle",
+    "Autodesk", "Mozilla",
+    "Claude", "Claude-Data", "Claude-3p", "claude-cli-nodejs"
+  ],
+
+  "ProtectedRegistryKeys": [
+    "Microsoft", "Classes", "Policies", "Wow6432Node", "Clients", "RegisteredApplications", "Windows",
+    "Intel", "Google", "Apple Inc.", "Apple Computer, Inc.", "Adobe", "ODBC", "Khronos", "Partner",
+    "DefaultUserEnvironment", "Setup", "AppDataLow", "System", "Chromium", "Mozilla", "MozillaPlugins",
+    "Nvidia Corporation", "NVIDIA Corporation", "AMD", "ATI Technologies", "Realtek", "Oracle", "JavaSoft",
+    "Autodesk", "Valve", "Epic Games", "LimpezaPC"
+  ],
+
+  "HiddenStoreApps": [
+    "Microsoft.WindowsStore", "Microsoft.StorePurchaseApp", "Microsoft.Winget.Source",
+    "Microsoft.WidgetsPlatformRuntime", "MicrosoftWindows.Client.WebExperience",
+    "Microsoft.ApplicationCompatibilityEnhancements", "Microsoft.StartExperiencesApp",
+    "Microsoft.XboxIdentityProvider", "Microsoft.Xbox.TCUI", "Microsoft.WindowsTerminal",
+    "Microsoft.DesktopAppInstaller", "Microsoft.SecHealthUI"
+  ],
+  "HiddenStoreAppsPattern": "Narrator(Extension|Script)|LanguageExperiencePack"
+}
