@@ -1,4 +1,4 @@
-﻿# Desinstalador estilo Revo: programas + caça às sobras, inicialização, modo caçador e ferramentas.
+﻿# Desinstalador avançado: programas + caça às sobras, inicialização, modo caçador e ferramentas.
 #
 # Uso normal: abra pelo atalho "Desinstalador" no Menu Iniciar (pede administrador).
 # Testes sem interface (não apagam nada):

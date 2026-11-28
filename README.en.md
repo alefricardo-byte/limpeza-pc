@@ -10,7 +10,7 @@
 Automatic cleanup and a leftover-hunting uninstaller for Windows 10/11, written in plain PowerShell: nothing to install beyond what ships with Windows.
 
 - **Configurable daily cleanup:** temp files and system and browser caches. Optionally also history, cookies, the Recycle Bin and personal folders.
-- **Revo-style uninstaller:** removes programs and hunts leftovers at 3 depth levels (Safe, Moderate, Advanced). Includes a startup manager, hunter mode and registry restore.
+- **Advanced uninstaller:** removes programs and hunts leftovers at 3 depth levels (Safe, Moderate, Advanced). Includes a startup manager, hunter mode and registry restore.
 
 > [!WARNING]
 > This tool **deletes files**. That is why it ships with minimal settings and **only simulates** until you arm it with a confirmation phrase. Read [Safety](#safety) before turning on the aggressive options.

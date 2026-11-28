@@ -1,9 +1,12 @@
 # Changelog
 
-## Não lançado
+## 1.0.1 — 2026-11-28
 
 ### Adicionado
 - Capturas de tela do desinstalador no README (`assets/`), geradas com dados de demonstração pelo novo modo `desinstalador.ps1 -Captura <pasta>`.
+
+### Mudado
+- Textos de apresentação do desinstalador revisados no README, na descrição e nos comentários.
 
 ### Corrigido
 - Aba Ferramentas: o texto não fica mais todo selecionado ao abrir a aba.

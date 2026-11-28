@@ -110,10 +110,10 @@ Describe 'LimpezaPC.Core' {
             Assert-Equal 'C:\App\app.exe' (Get-ExeDeComando 'C:\App\app.exe,0')
         }
         It 'limpa versão e sufixos do nome e do editor' {
-            $t = Get-Tokens ([pscustomobject]@{ Nome = 'Revo Uninstaller 2.7.2'; Editor = 'VS Revo Group, Ltd.'; Tipo = 'Win32' }) @('microsoft')
-            Assert-Equal 'Revo Uninstaller' $t.Nome
-            Assert-True (@($t.Editores) -contains 'VS Revo Group')
-            Assert-Equal 'Revo' $t.Principal
+            $t = Get-Tokens ([pscustomobject]@{ Nome = 'Contoso Cleaner 2.7.2'; Editor = 'Contoso Group, Ltd.'; Tipo = 'Win32' }) @('microsoft')
+            Assert-Equal 'Contoso Cleaner' $t.Nome
+            Assert-True (@($t.Editores) -contains 'Contoso Group')
+            Assert-Equal 'Contoso' $t.Principal
         }
         It 'ignora palavras genéricas na palavra principal' {
             $t = Get-Tokens ([pscustomobject]@{ Nome = 'Google Chrome'; Editor = 'Google LLC'; Tipo = 'Win32' }) @('google')

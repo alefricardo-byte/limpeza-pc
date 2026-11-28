@@ -10,7 +10,7 @@
 Limpeza automática e desinstalador com caça às sobras para Windows 10/11, feito em PowerShell puro: sem instalar nada além do que já vem no Windows.
 
 - **Limpeza diária configurável:** temporários, caches do sistema e dos navegadores. Opcionalmente também histórico, cookies, Lixeira e pastas pessoais.
-- **Desinstalador estilo Revo:** desinstala programas e procura as sobras em 3 níveis (Seguro, Moderado, Avançado). Inclui gerenciador de inicialização, modo caçador e restauração do registro.
+- **Desinstalador avançado:** desinstala programas e procura as sobras em 3 níveis (Seguro, Moderado, Avançado). Inclui gerenciador de inicialização, modo caçador e restauração do registro.
 
 > [!WARNING]
 > Esta ferramenta **apaga arquivos**. Por isso, ela vem configurada para o mínimo e **só simula** até você ativar a exclusão com uma frase de confirmação. Leia a seção [Segurança](#segurança) antes de ligar as opções mais agressivas.
