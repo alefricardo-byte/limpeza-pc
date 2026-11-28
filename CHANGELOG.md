@@ -1,10 +1,5 @@
 # Changelog
 
-## Não lançado
-
-### Mudado
-- CI: `actions/checkout` atualizado de v4 para v7 (Node.js 24; a v4 usava o Node.js 20, que foi descontinuado).
-
 ## 1.0.0 — 2026-11-28
 
 Primeira versão pronta para publicação.
@@ -23,6 +18,7 @@ Primeira versão pronta para publicação.
 - Sem caminhos fixos: tudo é resolvido por `$PSScriptRoot` e variáveis de ambiente.
 - Por padrão, pastas pessoais, histórico, cookies e Lixeira ficam **desligados** (opt-in).
 - Tarefa agendada renomeada para `LimpezaPC` e com gatilho opcional ao entrar no Windows.
+- CI: `actions/checkout` v7 (Node.js 24).
 
 ### Corrigido
 - Atalhos de compatibilidade de Documentos (`Minhas Imagens` etc.) não são mais apagados.
